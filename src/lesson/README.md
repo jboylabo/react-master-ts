@@ -123,6 +123,10 @@ import type { User } from './types'
 - [React: useMemo](https://ja.react.dev/reference/react/useMemo)
 - [React: useCallback](https://ja.react.dev/reference/react/useCallback)
 
+## 配列の操作
+
+練習問題の解答例とメソッドごとの使用例は [ARRAY.md](./ARRAY.md) にまとめています。
+
 ## 参考ドキュメント
 
 - [MDN: export](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export)
