@@ -1,9 +1,9 @@
-import { UseEffectApp } from "./components/useEffectApp";
+import { UseRefApp } from "./components/useRefApp";
 
 export function App() {
   return (
     <>
-      <UseEffectApp />
+      <UseRefApp />
     </>
   )
 }

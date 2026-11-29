@@ -80,6 +80,30 @@ import type { User } from './types'
 - [React: そのエフェクトは不要かも](https://ja.react.dev/learn/you-might-not-need-an-effect)
 - [MDN: setInterval()](https://developer.mozilla.org/ja/docs/Web/API/Window/setInterval)
 
+## useRef
+
+`useRef` は、再レンダーをまたいで値を覚えておくために使います。`ref.current` を書き換えても再レンダーは起きません。例は `components/useRefApp.tsx`(入力フォームとフォーカス)です。
+
+- 「入力欄にフォーカス」: `inputRef.current?.focus()` でカーソルを移す
+- 入力中: 値は入力欄(DOM)が持つので、再レンダーしない
+- 追加: ref から値を読んで一覧(`useState`)に加え、フォーカスを戻す
+
+| | useRef | useState |
+| --- | --- | --- |
+| 値を変えると | 再レンダーしない | 再レンダーする |
+| 向いている値 | 画面に出さない値(タイマー ID、クリック回数の記録など) | 画面に出す値 |
+
+- `ref.current` は、レンダー中に読み書きしない(イベントハンドラーや Effect の中で扱う)
+- DOM 要素の参照(入力欄へのフォーカスなど)にも使います
+- 入力中の値を画面の別の場所に出したい場合は、`useState` で管理します
+
+参考:
+
+- [React: useRef](https://ja.react.dev/reference/react/useRef)
+- [React: ref で値を参照する](https://ja.react.dev/learn/referencing-values-with-refs)
+- [React: ref で DOM を操作する](https://ja.react.dev/learn/manipulating-the-dom-with-refs)
+- [MDN: HTMLElement.focus()](https://developer.mozilla.org/ja/docs/Web/API/HTMLElement/focus)
+
 ## 参考ドキュメント
 
 - [MDN: export](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export)
