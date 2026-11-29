@@ -1,0 +1,73 @@
+# lesson: React 学習用ディレクトリ
+
+`npm run dev` で表示されるのは `lesson/App.tsx` です(`src/main.tsx` が読み込みます)。
+
+## 構成
+
+- `lesson/App.tsx`: 入口。表示したいコンポーネントを並べる
+- `lesson/components/`: 学習用コンポーネント
+- `src/` のそれ以外(`App.tsx`、`components/`、`pages/`、`auth/`): 参照用サンプル。画面には出ません
+  - React Router の設定(`BrowserRouter`)は外しています。`react-router` パッケージは、サンプルの型チェックのために残しています
+
+## export / import
+
+ファイル(モジュール)の中の値は、`export` したものだけが他のファイルから `import` できます。
+
+### named export(名前付きエクスポート)
+
+```tsx
+// Button.tsx
+export function Button() { return <button>OK</button> }
+export const LABEL = 'OK'
+
+// 使う側: 波かっこで、同じ名前を指定する
+import { Button, LABEL } from './Button'
+import { Button as OkButton } from './Button' // 別名を付ける場合は as
+```
+
+### default export(デフォルトエクスポート)
+
+```tsx
+// Button.tsx
+export default function Button() { return <button>OK</button> }
+
+// 使う側: 波かっこなし。名前は自由に付けられる
+import Button from './Button'
+import Whatever from './Button' // これも同じものを指す
+```
+
+### 違い
+
+| | named export | default export |
+| --- | --- | --- |
+| 1 ファイルに書ける数 | いくつでも | 1 つだけ |
+| import の書き方 | `{ 名前 }` | 波かっこなし |
+| import 側の名前 | export した名前(`as` で変更可) | 自由 |
+| 名前を間違えた場合 | エラーになる | 気づかないまま動く |
+
+両方を 1 つのファイルで使うこともできます: `import Button, { LABEL } from './Button'`
+
+### 型の export / import
+
+このプロジェクトは `verbatimModuleSyntax` が有効なので、型だけを import するときは `type` が必要です。
+
+```ts
+export type User = { id: number; name: string }
+
+import type { User } from './types'
+```
+
+## このディレクトリのルール
+
+- **named export を使う**(`export default` は使わない)。名前が揃い、間違いにすぐ気づけます
+- コンポーネント名は大文字で始める(小文字だと JSX で HTML タグとして扱われます)
+- コンポーネントを書くファイルでは、コンポーネント以外の関数などを一緒に export しない(開発中の自動更新 Fast Refresh が効きにくくなります)
+
+これは学習環境を揃えるための取り決めで、React の必須ルールではありません。`React.lazy` のように default export を前提にする API もあります。
+
+## 参考ドキュメント
+
+- [MDN: export](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export)
+- [MDN: import](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/import)
+- [MDN: JavaScript モジュール](https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide/Modules)
+- [React: コンポーネントのインポートとエクスポート](https://ja.react.dev/learn/importing-and-exporting-components)
