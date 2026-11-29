@@ -104,6 +104,25 @@ import type { User } from './types'
 - [React: ref で DOM を操作する](https://ja.react.dev/learn/manipulating-the-dom-with-refs)
 - [MDN: HTMLElement.focus()](https://developer.mozilla.org/ja/docs/Web/API/HTMLElement/focus)
 
+## memo / useMemo / useCallback
+
+どれも、前回の結果を再利用する(メモ化)ためのものです。例は `components/useMemoApp.tsx` です。
+
+| | 再利用するもの | 使いどころ |
+| --- | --- | --- |
+| `memo` | コンポーネントの表示 | props が同じなら子を再レンダーしない |
+| `useMemo` | 計算した値 | 依存する値が変わったときだけ計算する |
+| `useCallback` | 関数 | `memo` の子に関数を渡すとき |
+
+- 最初から全部に付けず、遅さが問題になった場所で使います
+- このプロジェクトの React Compiler は、`"use memo"` を書いたコンポーネントを自動でメモ化します。サンプルは `src/components/CompilerMemoDemo.tsx` です
+
+参考:
+
+- [React: memo](https://ja.react.dev/reference/react/memo)
+- [React: useMemo](https://ja.react.dev/reference/react/useMemo)
+- [React: useCallback](https://ja.react.dev/reference/react/useCallback)
+
 ## 参考ドキュメント
 
 - [MDN: export](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export)

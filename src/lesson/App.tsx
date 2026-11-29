@@ -1,9 +1,9 @@
-import { UseRefApp } from "./components/useRefApp";
+import { UseMemoApp } from "./components/useMemoApp";
 
 export function App() {
   return (
     <>
-      <UseRefApp />
+      <UseMemoApp />
     </>
   )
 }
