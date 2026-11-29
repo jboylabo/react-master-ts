@@ -65,6 +65,21 @@ import type { User } from './types'
 
 これは学習環境を揃えるための取り決めで、React の必須ルールではありません。`React.lazy` のように default export を前提にする API もあります。
 
+## useEffect
+
+`useEffect` は、React の外にあるもの(タイマー、イベントリスナー、サーバー接続など)とコンポーネントを同期させるために使います。例は `components/useEffectApp.tsx` です。
+
+- レンダー中にタイマーなどを開始しない(`BadTimer`)
+- 開始したものは、クリーンアップ関数で止める(`GoodTimer`)
+- 開発中は `StrictMode` により、Effect が「実行 → クリーンアップ → 実行」と動きます。クリーンアップがあれば問題ありません
+- props や state から計算できる値や、クリックなどのイベントで行う処理には、`useEffect` は不要です
+
+参考:
+
+- [React: useEffect](https://ja.react.dev/reference/react/useEffect)
+- [React: そのエフェクトは不要かも](https://ja.react.dev/learn/you-might-not-need-an-effect)
+- [MDN: setInterval()](https://developer.mozilla.org/ja/docs/Web/API/Window/setInterval)
+
 ## 参考ドキュメント
 
 - [MDN: export](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export)

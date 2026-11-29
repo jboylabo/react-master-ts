@@ -1,6 +1,9 @@
-// 学習用の入口。表示したいコンポーネントをここで import して並べる
-import { UseStateApp } from './components/useStateApp'
+import { UseEffectApp } from "./components/useEffectApp";
 
 export function App() {
-  return <UseStateApp />
+  return (
+    <>
+      <UseEffectApp />
+    </>
+  )
 }
