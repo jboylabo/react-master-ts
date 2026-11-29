@@ -1,9 +1,9 @@
-import { SearchApp } from "./components/searchApp";
+import { CollectionApp } from "./components/collectionApp";
 
 export function App() {
   return (
     <>
-      <SearchApp />
+      <CollectionApp />
     </>
   )
 }
